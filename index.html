@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية لـ ططومة ❤️</title>
+    <style>
+        /* نفس الستايل السابق - ما غير شي */
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            color: #333;
+            text-align: center;
+            padding: 20px;
+            margin: 0;
+            overflow-x: hidden;
+        }
+        /* باقي الستايل زي ما هو... */
+        h1 { font-size: 2.5em; margin-bottom: 10px; animation: pulse 2s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        .greeting { font-size: 1.8em; margin: 20px 0; color: #e91e63; }
+        .music-btn { background: #ff4081; color: white; border: none; padding: 15px 30px; font-size: 1.2em; border-radius: 50px; cursor: pointer; margin: 20px; transition: all 0.3s; }
+        .music-btn:hover { transform: scale(1.1); background: #f50057; }
+        .music-playing { background: #4caf50 !important; animation: bounce 1s infinite; }
+        @keyframes bounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        .status { font-size: 1.2em; color: #4caf50; margin: 10px; }
+        img { max-width: 300px; height: auto; border-radius: 20px; margin: 20px 0; box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+        .question { font-size: 2.5em; margin: 30px 0; color: #d81b60; font-weight: bold; }
+        .buttons { margin: 30px 0; }
+        .btn { background: linear-gradient(45deg, #ff6b9d, #c44569); color: white; border: none; padding: 20px 50px; font-size: 1.5em; border-radius: 50px; cursor: pointer; margin: 15px; text-decoration: none; display: inline-block; transition: all 0.3s; }
+        .btn:hover { transform: scale(1.1); box-shadow: 0 15px 30px rgba(0,0,0,0.3); }
+        .no-btn { background: linear-gradient(45deg, #ff5252, #d32f2f); }
+        .love-text { font-size: 1.8em; color: #e91e63; margin: 20px 0; font-weight: bold; }
+        audio { display: none; }
+    </style>
+</head>
+<body>
+    <h1>
+        <span>هدية الى ططومة</span>
+        <span>هدية الى ططومة</span>
+        <span>Gift for ططومة</span>
+    </h1>
+
+    <div class="greeting">هلو عمري جاي نجهزلك هديتك قلبي ثواني انتظر 😍</div>
+
+    <button class="music-btn" id="musicBtn">▶️ تشغيل الموسيقى 🎵</button>
+    <div id="musicStatus" class="status" style="display:none;">🎶 الموسيقى شغالة! 😍</div>
+
+    <!-- 🎵 هنا التعديل المهم -->
+    <audio id="music" loop preload="metadata">
+        <source src="song.mp3" type="audio/mpeg">
+        <source src="song.m4a" type="audio/mp4">
+        المتصفح ما يدعم الصوت... شغل يدوياً!
+    </audio>
+
+    <!-- باقي الكود زي ما هو -->
+    <div id="loveQuestion">
+        <img src="photo.jpg" alt="ططومة الغالية 😍">
+        <div class="question">🌹 تحبيني؟ 🌹</div>
+        <div class="buttons">
+            <a href="#" class="btn" onclick="showYesPath()">اي ❤️</a>
+            <a href="#" class="btn no-btn" onclick="showNoPath()">لااا</a>
+        </div>
+    </div>
+
+    <!-- باقي الصفحات زي ما هي -->
+    <div id="yesPath" style="display:none;">
+        <img src="https://laily.org/themes/هل%20تحبيني%20بالرسالة%20والصوت/assets/blush_b467ff66.gif" alt="GIF">
+        <div class="love-text">واني احبك**</div>
+        <div class="question">💕 اني اكثر انجبي 💕</div>
+        <div class="buttons">
+            <a href="#" class="btn" onclick="showMoreLove()">لا تلحين ❤️</a>
+        </div>
+    </div>
+
+    <div id="moreLove" style="display:none;">
+        <img src="https://laily.org/themes/هل%20تحبيني%20بالرسالة%20والصوت/assets/blush_ae875322.gif" alt="GIF">
+        <div class="love-text">**بس اني اكثررررررررر**</div>
+        <div class="question">انجبي اني اكثر</div>
+        <button class="btn" onclick="showEnd()">لا تلحينننن</button>
+    </div>
+
+    <div id="noPath" style="display:none;">
+        <img src="https://laily.org/themes/هل%20تحبيني%20بالرسالة%20والصوت/assets/blush_d4d33287.gif" alt="GIF">
+        <div class="question">**هاي ليش؟**</div>
+        <div class="love-text">معقولة ما تحبيني؟ 🌚</div>
+        <button class="btn" onclick="showYesPath()">**ادري بيج تحبيني** 😁</button>
+    </div>
+
+    <div id="end" style="display:none;">
+        <img src="https://laily.org/themes/هل%20تحبيني%20بالرسالة%20والصوت/assets/cilukba.gif" alt="GIF">
+        <img src="https://laily.org/themes/هل%20تحبيني%20بالرسالة%20والصوت/assets/pandapanah.gif" alt="GIF">
+        <div class="love-text">تم عمل هذا الموقع كـ هدية من **شيخ محمد** ❤️</div>
+    </div>
+
+    <script>
+        const music = document.getElementById('music');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicStatus = document.getElementById('musicStatus');
+
+        function playMusic() {
+            music.play().then(() => {
+                musicBtn.textContent = '⏸️ إيقاف الموسيقى';
+                musicBtn.classList.add('music-playing');
+                musicStatus.style.display = 'block';
+            }).catch(e => {
+                alert('💡 نصيحة: اضغط على زر الموسيقى مرة أخرى بعد شحنه!');
+            });
+        }
+
+        function pauseMusic() {
+            music.pause();
+            musicBtn.textContent = '▶️ تشغيل الموسيقى 🎵';
+            musicBtn.classList.remove('music-playing');
+            musicStatus.style.display = 'none';
+        }
+
+        musicBtn.addEventListener('click', () => {
+            if (music.paused) {
+                playMusic();
+            } else {
+                pauseMusic();
+            }
+        });
+
+        // باقي الجافا سكريبت زي ما هو
+        function showYesPath() { document.getElementById('loveQuestion').style.display = 'none'; document.getElementById('yesPath').style.display = 'block'; }
+        function showMoreLove() { document.getElementById('yesPath').style.display = 'none'; document.getElementById('moreLove').style.display = 'block'; }
+        function showNoPath() { document.getElementById('loveQuestion').style.display = 'none'; document.getElementById('noPath').style.display = 'block'; }
+        function showEnd() { document.querySelectorAll('#yesPath, #noPath, #moreLove, #loveQuestion').forEach(el => el.style.display = 'none'); document.getElementById('end').style.display = 'block'; }
+    </script>
+</body>
+</html>
+
+<script>
+let music = document.getElementById("music");
+let status = document.getElementById("musicStatus");
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+        status.style.display = "block";
+    } else {
+        music.pause();
+        status.style.display = "none";
+    }
+}
+
+function showYes(){
+document.getElementById("loveQuestion").style.display="none";
+document.getElementById("yes").style.display="block";
+}
+function showNo(){
+document.getElementById("loveQuestion").style.display="none";
+document.getElementById("no").style.display="block";
+}
+function showEnd(){
+document.getElementById("yes").style.display="none";
+document.getElementById("end").style.display="block";
+}
+</script>
+
+</body>
+</html>
+
+<script>
+let audio = null;
+const btn = document.querySelector(".music-btn");
+const status = document.getElementById("musicStatus");
+
+btn.addEventListener("click", function () {
+
+    if (!audio) {
+        audio = new Audio("./song.mp3");
+        audio.loop = true;
+    }
+
+    if (audio.paused) {
+        audio.play().then(() => {
+            status.style.display = "block";
+        }).catch(() => {
+            alert("تأكد الموبايل مو على الصامت وعلّي الصوت ❤️");
+        });
+    } else {
+        audio.pause();
+        status.style.display = "none";
+    }
+});
+</script>
+</body>
+</html>
